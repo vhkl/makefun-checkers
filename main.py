@@ -13,7 +13,7 @@ def EV(b):
  s=0
  for q,p in enumerate(b):
   if p:
-   g=1 if p<3 else -1;v=100 if p&1 else 285;r=q//4
+   g=1 if p<3 else -1;v=100 if p&1 else 300;r=q//4
    if q in(13,14,17,18):v+=3 if p&1 else 5
    if p&1:v+=AB[r if g>0 else 7-r]+(4 if q%4 in(1,2)else 0)+(7 if q in((1,2)if g>0 else(29,30))else 0)
    s+=g*v
@@ -63,7 +63,7 @@ def CG(b,m):
  g=0
  for a,z in zip(m,m[1:]):
   x=MD(a,z)
-  if x>=0:g+=285 if b[x]%2==0 else 100
+  if x>=0:g+=300 if b[x]%2==0 else 100
  return g
 def QS(b,sd,al,be,pl):
  ND[0]+=1
@@ -112,7 +112,7 @@ def choose(g):
  f=g["position"].split();b=[{".":0,"b":1,"B":2,"w":3,"W":4}[ch]for ch in f[0]];sd=1 if f[1]=="b" else 3
  legal=g["legal_moves"]
  if len(legal)==1:return legal[0]
- ND[0]=0;BUD[0]=900*sum(1 for p in b if p)+8000
+ ND[0]=0;BUD[0]=1600*sum(1 for p in b if p)+15000
  if len(TT)>400000:TT.clear()
  bm=None;dp=2
  try:
